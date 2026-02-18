@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Novel App - Documentación Técnica</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --sidebar-bg: #161b22;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff; /* Blue neon */
+            --accent-secondary: #238636; /* Green neon */
+            --border-color: #30363d;
+            --code-bg: #161b22;
+            --header-bg: #0d1117;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar h1 {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .sidebar .version {
+            font-size: 0.8rem;
+            color: #8b949e;
+            margin-bottom: 2rem;
+            display: block;
+            font-family: var(--font-mono);
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--border-color);
+            color: var(--accent-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 3rem 4rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        h1, h2, h3 {
+            color: #ffffff;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        h2 { font-size: 1.8rem; color: var(--accent-color); border-bottom: 1px solid var(--border-color); padding-bottom: 0.3rem; margin-top: 3rem; }
+        h3 { font-size: 1.4rem; color: var(--text-color); margin-top: 2rem; }
+
+        p, li {
+            margin-bottom: 1rem;
+            color: #c9d1d9;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--code-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--accent-color);
+        }
+
+        pre code {
+            color: #c9d1d9;
+            display: block;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            background-color: var(--sidebar-bg);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--border-color);
+            color: #fff;
+        }
+
+        /* Mermaid / Diagram Placeholder */
+        .diagram-box {
+            background: #000;
+            border: 1px solid var(--accent-secondary);
+            padding: 1rem;
+            font-family: var(--font-mono);
+            color: var(--accent-secondary);
+            white-space: pre;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 10px rgba(35, 134, 54, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none; /* Simplify for mobile for this demo */
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Highlight specific elements */
+        strong {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar">
+        <h1>Cyberpunk Novel App</h1>
+        <span class="version">v2.0 (The Update) | Stable</span>
+        
+        <ul class="nav-links">
+            <li><a href="#vision">1. Visión General</a></li>
+            <li><a href="#arquitectura">2. Arquitectura</a></li>
+            <li><a href="#archivos">3. Estructura de Archivos</a></li>
+            <li><a href="#modulos">4. Módulos del Núcleo</a></li>
+            <li><a href="#datos">5. Estructura de Datos</a></li>
+            <li><a href="#despliegue">6. Implementación</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <header>
+            <h1>📂 Documentación Técnica Oficial</h1>
+            <p><strong>Fecha:</strong> 2026-02-18 | <strong>Arquitectura:</strong> SPA / Client-Side</p>
+        </header>
+
+        <section id="vision">
+            <h2>1. Visión General del Proyecto</h2>
+            <p>La <strong>Cyberpunk Novel App</strong> es una experiencia de ficción interactiva basada en navegador. Se diferencia de las novelas visuales tradicionales por su arquitectura ligera y su independencia de servidores backend. Todo el procesamiento, lógica de juego, renderizado de efectos visuales y gestión de estado ocurre en el cliente (navegador del usuario).</p>
+            
+            <h3>Características Clave</h3>
+            <ul>
+                <li><strong>Motor Narrativo Ramificado:</strong> Sistema de nodos que permite múltiples caminos y finales.</li>
+                <li><strong>Minijuegos Integrados:</strong> Módulos de hackeo (Breach Protocol) y lógica (Node Hack) integrados en la narrativa.</li>
+                <li><strong>Persistencia Local:</strong> Guardado automático de preferencias y progreso mediante <code>localStorage</code>.</li>
+                <li><strong>Procedural Audio & Visuals:</strong> Uso de Web Audio API y HTML5 Canvas para reducir la dependencia de activos pesados (<code>.mp3</code>/<code>.mp4</code>).</li>
+                <li><strong>Internacionalización (i18n):</strong> Soporte nativo para cambio de idioma (ES/EN) en tiempo real.</li>
+            </ul>
+        </section>
+
+        <section id="arquitectura">
+            <h2>2. Arquitectura del Sistema</h2>
+            <p>El sistema sigue un patrón <strong>Component-Based SPA</strong>. No utiliza frameworks reactivos pesados (React/Vue), sino una arquitectura Vanilla JS optimizada para manipulación directa del DOM y gestión de memoria eficiente.</p>
+
+            <h3>Diagrama de Flujo de Datos</h3>
+            <div class="diagram-box">
+graph TD
+    User[Usuario] -->|Interacción| DOM[index.html / UI]
+    DOM -->|Eventos| Engine[script.js (Game Engine)]
+    
+    subgraph Core Logic
+        Engine -->|Consulta| Story[storyData.js]
+        Engine -->|Renderiza| Background[background.js]
+        Engine -->|Reproduce| Audio[audioManager.js]
+        Engine -->|Invoca| MiniGames[minigames.js]
+    end
+    
+    subgraph Persistence
+        Engine <-->|Read/Write| Storage[(localStorage)]
+    end
+            </div>
+
+            <h3>Stack Tecnológico</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Capa</th>
+                        <th>Tecnología</th>
+                        <th>Propósito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Frontend</strong></td>
+                        <td>HTML5, CSS3</td>
+                        <td>Estructura semántica y diseño responsivo.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lógica</strong></td>
+                        <td>JavaScript (ES6+)</td>
+                        <td>Control de flujo, máquina de estados y eventos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Datos</strong></td>
+                        <td>JSON Objects</td>
+                        <td>Almacenamiento estático de la narrativa.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Render</strong></td>
+                        <td>Canvas API</td>
+                        <td>Efectos visuales de alto rendimiento (Matrix Rain).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="archivos">
+            <h2>3. Estructura de Archivos</h2>
+            <p>El proyecto mantiene una estructura plana y semántica para facilitar el mantenimiento.</p>
+            <pre><code>/ (root)
+├── index.html          # Punto de entrada único (SPA)
+├── style.css           # Estilos globales y animaciones
+├── script.js           # Controlador principal
+├── storyData.js        # Base de datos narrativa
+├── minigames.js        # Lógica de minijuegos
+├── audioManager.js     # Sintetizador de audio
+├── background.js       # Efectos visuales (Canvas)
+└── /images             # Activos gráficos
+    ├── scene_01.png
+    └── icons/</code></pre>
+        </section>
+
+        <section id="modulos">
+            <h2>4. Módulos del Núcleo</h2>
+            
+            <h3>4.1 Motor de Juego (script.js)</h3>
+            <p>Actúa como el orquestador. Sus responsabilidades principales son:</p>
+            <ul>
+                <li><strong><code>loadScene(sceneId)</code>:</strong> La función crítica. Busca el nodo en <code>storyData</code>, limpia la UI, inicia el efecto de máquina de escribir y renderiza las opciones.</li>
+                <li><strong>State Machine:</strong> Mantiene el estado actual (<code>currentScene</code>, <code>inventory</code>, <code>flags</code>).</li>
+                <li><strong>Bridge:</strong> Conecta la narrativa con los minijuegos cuando un nodo tiene <code>type: 'minigame'</code>.</li>
+            </ul>
+
+            <h3>4.2 Gestor de Minijuegos (minigames.js)</h3>
+            <p>Un módulo aislado que inyecta su propia UI en el DOM.</p>
+            <ul>
+                <li><strong>Sistema i18n Interno:</strong> Utiliza un helper <code>t(key)</code> para traducir dinámicamente las instrucciones.</li>
+                <li><strong>Mecánicas:</strong> <em>Breach Protocol</em> (patrones) y <em>Node Hack</em> (lógica).</li>
+            </ul>
+
+            <h3>4.3 Sistema Visual (background.js)</h3>
+            <p>Implementa el efecto "Digital Rain". Escucha los cambios de variables CSS (<code>--primary-color</code>) para adaptar el color de la lluvia al tema de la UI.</p>
+        </section>
+
+        <section id="datos">
+            <h2>5. Estructura de Datos (CMS Estático)</h2>
+            <p>El archivo <code>storyData.js</code> contiene el objeto <code>storyNodes</code>. Para añadir nuevo contenido, se debe seguir estrictamente este esquema JSON.</p>
+
+            <h3>Esquema del Nodo de Historia</h3>
+            <pre><code>"node_id": {
+    "text": {
+        "es": "Texto narrativo en español.",
+        "en": "Narrative text in English."
+    },
+    "backgroundImage": "ruta/imagen.jpg", // Opcional
+    "options": [
+        {
+            "text": { "es": "Opción A", "en": "Option A" },
+            "nextScene": "node_id_destino",
+            "condition": "flag_required"
+        },
+        {
+            "text": { "es": "Iniciar Hackeo", "en": "Start Hack" },
+            "action": "startMinigame",
+            "minigameType": "breach"
+        }
+    ]
+}</code></pre>
+
+            <h3>Configuración de LocalStorage</h3>
+            <p>El sistema reserva las siguientes claves en el navegador del usuario:</p>
+            <ul>
+                <li><code>cp_settings_volume</code>: Nivel de volumen (0.0 - 1.0).</li>
+                <li><code>cp_settings_lang</code>: Código de idioma ('es' / 'en').</li>
+                <li><code>cp_settings_speed</code>: Velocidad del texto (ms).</li>
+                <li><code>cp_gameState</code>: Objeto serializado con el progreso.</li>
+            </ul>
+        </section>
+
+        <section id="despliegue">
+            <h2>6. Guía de Implementación y Despliegue</h2>
+            
+            <h3>Requisitos Previos</h3>
+            <ul>
+                <li>Navegador web moderno (Chrome 80+, Firefox 75+, Edge).</li>
+                <li>No requiere instalación de Node.js ni servidores.</li>
+            </ul>
+
+            <h3>Pasos para Añadir una Nueva Escena</h3>
+            <ol>
+                <li>Abrir <code>storyData.js</code>.</li>
+                <li>Crear una nueva entrada con un ID único (ej: <code>chapter_2_alley</code>).</li>
+                <li>Definir los textos en ambos idiomas.</li>
+                <li>Enlazar la escena anterior apuntando <code>nextScene</code> a este nuevo ID.</li>
+            </ol>
+            <br>
+            <h3>Solución de Problemas (Troubleshooting)</h3>
+            <ul>
+                <li><strong>Imágenes Rotas:</strong> Verificar ruta Case Sensitive en <code>storyData.js</code>.</li>
+                <li><strong>Minijuego Congelado:</strong> Asegurar que <code>i18n</code> está definido en el constructor de <code>minigames.js</code>.</li>
+                <li><strong>Audio no suena:</strong> Asegurar interacción del usuario antes de <code>initAudio()</code>.</li>
+            </ul>
+        </section>
+
+        <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-color); text-align: center; color: #8b949e; font-size: 0.9rem;">
+            <p>Documentación generada automáticamente por Senior Architect AI.</p>
+        </footer>
+
+    </main>
+</body>
+</html>
